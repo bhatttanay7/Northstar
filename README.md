@@ -33,66 +33,36 @@ CLIENT_ORIGIN=http://localhost:5173
 
 The API automatically creates the required PostgreSQL tables from `backend/migrations/schema.sql` on startup. No manual SQL import is required for a fresh database.
 
-## Render deployment
+## Render deployment (single Web Service)
 
-The repository includes `render.yaml` for one Express API and one Vite static site.
+The repository includes `render.yaml` for one combined deployment. One Render Web Service hosts both the Express API and the built React frontend.
 
-### 1. Create the PostgreSQL database
-
-Create a Neon PostgreSQL database or a Render PostgreSQL database. Copy its external PostgreSQL connection URL into `DATABASE_URL`.
-
-Neon example:
-
-```text
-postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require
-```
-
-### 2. Create the API service
-
-Use these exact settings:
+### Deployment settings
 
 | Setting | Value |
 | --- | --- |
 | Service type | Web Service |
 | Runtime | Node |
-| Root Directory | `backend` |
-| Build Command | `npm ci` |
-| Start Command | `node server.js` |
+| Root Directory | Leave empty (repository root) |
+| Build Command | `npm ci && npm run build` |
+| Start Command | `npm start` |
 | Health Check Path | `/api/health` |
+| Plan | Free |
 
-Environment variables:
+### Environment variables
 
 | Variable | Required value |
 | --- | --- |
 | `NODE_ENV` | `production` |
-| `DATABASE_URL` | External PostgreSQL URL from Neon or Render |
+| `DATABASE_URL` | External Neon or Render PostgreSQL connection URL |
 | `DATABASE_SSL` | `true` |
 | `PGSSL` | `true` |
-| `JWT_SECRET` | A private random secret of at least 32 characters |
-| `CLIENT_ORIGIN` | Your deployed frontend URL |
+| `JWT_SECRET` | Generated automatically by `render.yaml`, or set a private random secret |
+| `CLIENT_ORIGIN` | The final Render URL, for example `https://northstar.onrender.com` |
 
-Render may provide `PORT` automatically. Do not set a fixed port. The API reads `backend/migrations/schema.sql` at startup and creates or updates the required tables.
+Render supplies `PORT`; do not set a fixed port.
 
-### 3. Create the static frontend service
-
-Use these exact settings:
-
-| Setting | Value |
-| --- | --- |
-| Service type | Static Site |
-| Root Directory | `frontend` |
-| Build Command | `npm ci && npm run build` |
-| Publish Directory | `dist` |
-
-Environment variable:
-
-| Variable | Required value |
-| --- | --- |
-| `VITE_API_URL` | `https://YOUR-API-SERVICE.onrender.com/api` |
-
-Set `CLIENT_ORIGIN` on the API to the exact frontend URL, for example `https://northstar-web.onrender.com`. Separate multiple allowed origins with commas.
-
-The included SPA rewrite sends unmatched routes such as `/studio`, `/services`, `/work`, `/contact`, and `/login` to `/index.html`.
+The frontend is built to `frontend/dist`. Express serves that build and `/api/*` routes from the same service. The API reads `backend/migrations/schema.sql` at startup and creates or updates the required tables.
 
 ## API
 

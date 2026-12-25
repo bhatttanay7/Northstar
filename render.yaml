@@ -1,11 +1,11 @@
 services:
-  # Render Web Service: the Express/PostgreSQL API.
+  # Single Web Service: Express API and built React frontend.
   - type: web
-    name: northstar-api
+    name: Northstar
     runtime: node
-    rootDir: backend
-    buildCommand: npm ci
-    startCommand: node server.js
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -19,19 +19,4 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CLIENT_ORIGIN
-        sync: false
-
-  # Render Static Site: the Vite-built React application.
-  - type: web
-    name: northstar-web
-    runtime: static
-    rootDir: frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: ./dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: VITE_API_URL
         sync: false

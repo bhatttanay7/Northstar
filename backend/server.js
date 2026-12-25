@@ -21,6 +21,8 @@ const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
+const renderOrigin = process.env.RENDER_EXTERNAL_URL?.trim();
+if (renderOrigin && !allowedOrigins.includes(renderOrigin)) allowedOrigins.push(renderOrigin);
 app.use(cors({
   origin(origin, callback) {
     if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
@@ -31,7 +33,20 @@ app.use(express.json({ limit: "20kb" }));
 app.get("/api/health", (_request, response) => response.json({ status: "ok" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/themes", themeRoutes);
-app.use((_request, response) => response.status(404).json({ message: "Route not found." }));
+const frontendDist = path.join(__dirname, "..", "frontend", "dist");
+if (process.env.NODE_ENV === "production" && fs.existsSync(frontendDist)) {
+  app.use(express.static(frontendDist));
+  app.get("*", (request, response, next) => {
+    if (request.path.startsWith("/api/")) return next();
+    return response.sendFile(path.join(frontendDist, "index.html"));
+  });
+}
+app.use((request, response) => {
+  if (request.path.startsWith("/api/")) {
+    return response.status(404).json({ message: "Route not found." });
+  }
+  return response.status(404).send("Not found.");
+});
 app.use(errorHandler);
 
 async function initializeDatabase() {
