@@ -3,9 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f7f5" />
     <meta name="description" content="Northstar is an independent creative studio building thoughtful brands and digital experiences." />
     <meta name="theme-color" content="#758779" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("northstar-dark-mode");
+          const dark = saved === null
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+            : saved === "true";
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>Northstar Studio — Independent creative studio</title>

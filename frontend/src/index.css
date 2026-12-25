@@ -833,7 +833,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* The five saved palette colors drive the entire public site. */
 html, body { background: var(--theme-background); }
-.marketing-site { color: var(--theme-text); background: var(--theme-background); transition: color .25s ease, background-color .25s ease; }
+.marketing-site { overflow-x: hidden; color: var(--theme-text); background: var(--theme-background); transition: color .25s ease, background-color .25s ease; }
 .marketing-header { background: color-mix(in srgb, var(--theme-background) 94%, white); }
 .announcement-bar, .home-services, .site-button-dark { background-color: var(--theme-secondary); }
 .home-services { color: var(--theme-background); }

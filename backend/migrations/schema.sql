@@ -23,4 +23,7 @@ CREATE TABLE IF NOT EXISTS themes (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+ALTER TABLE themes
+  ADD COLUMN IF NOT EXISTS secondary_color CHAR(7) NOT NULL DEFAULT '#344137';
+
 CREATE INDEX IF NOT EXISTS idx_themes_owner_updated ON themes (owner_id, updated_at DESC);

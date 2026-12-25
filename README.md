@@ -26,7 +26,8 @@ Open `http://localhost:5173`.
 PORT=5000
 DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@127.0.0.1:5432/northstar_db
 DATABASE_SSL=false
-JWT_SECRET=87f3ac7a72ed69ab9190f5a9cd877f430c020f0782689d41ae993671c9309976be62494d2077127ac46bd8514df68582
+PGSSL=false
+JWT_SECRET=replace-with-a-random-secret-at-least-32-characters
 CLIENT_ORIGIN=http://localhost:5173
 ```
 
