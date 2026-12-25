@@ -377,7 +377,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .marketing-nav-link:hover, .marketing-nav-link-active { color: #323b33; }
 .marketing-nav-link-active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--theme-primary); content: ""; }
 .marketing-nav[hidden] { display: none !important; }
-.header-actions { display: flex; align-items: center; gap: 12px; }
+.header-actions { display: flex; flex: 0 0 auto; flex-wrap: nowrap; align-items: center; gap: 12px; }
 .mobile-header-controls { display: none; }
 .layout-menu-wrap { position: relative; }
 .layout-trigger { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 9px; border: 1px solid #e8e7e0; border-radius: 7px; color: #5e655d; background: #fffefa; font-size: 10px; transition: border-color .2s, color .2s; }
@@ -411,6 +411,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .header-signin:hover { color: var(--theme-primary); }
 .header-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 13px; border-radius: 5px; color: #fff; background: #303a32; font-size: 10px; transition: background .2s, gap .2s; }
 .header-cta:hover { gap: 14px; background: var(--theme-primary); }
+.header-signin,
+.header-cta { white-space: nowrap; }
+.marketing-site-with-sidebar .marketing-header-inner > .brand { display: none; }
 .mobile-nav-toggle, .mobile-nav-extra { display: none; }
 .marketing-main { min-height: 60vh; }
 .marketing-site .site-footer-marketing { display: block; padding: 43px clamp(20px, 6.1vw, 94px) 0; border-top: 1px solid #e9e7df; background: #f5f3ed; color: #777a72; font-size: 11px; }
@@ -899,6 +902,84 @@ html[data-theme="dark"] .auth-page {
   background: #171c19;
   color: #edf0ec;
 }
+html[data-theme="dark"] .marketing-content,
+html[data-theme="dark"] .marketing-main,
+html[data-theme="dark"] .home-hero,
+html[data-theme="dark"] .inner-hero,
+html[data-theme="dark"] .contact-hero,
+html[data-theme="dark"] .contact-content,
+html[data-theme="dark"] .about-split,
+html[data-theme="dark"] .about-cta,
+html[data-theme="dark"] .services-list-section,
+html[data-theme="dark"] .all-work-section,
+html[data-theme="dark"] .closing-cta {
+  background: #171c19;
+  color: #edf0ec;
+}
+html[data-theme="dark"] .intro-section,
+html[data-theme="dark"] .section-pad,
+html[data-theme="dark"] .values-section,
+html[data-theme="dark"] .process-section,
+html[data-theme="dark"] .work-quote,
+html[data-theme="dark"] .contact-aside-card,
+html[data-theme="dark"] .contact-bottom-note {
+  background: #1d231f;
+  color: #edf0ec;
+}
+html[data-theme="dark"] .home-hero h1,
+html[data-theme="dark"] .inner-hero h1,
+html[data-theme="dark"] .contact-hero h1,
+html[data-theme="dark"] .intro-copy h2,
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .closing-cta h2,
+html[data-theme="dark"] .about-story h2,
+html[data-theme="dark"] .services-section-intro h2,
+html[data-theme="dark"] .process-section h2,
+html[data-theme="dark"] .about-cta > p,
+html[data-theme="dark"] .contact-form h2,
+html[data-theme="dark"] .service-copy h3,
+html[data-theme="dark"] .values-grid h3,
+html[data-theme="dark"] .process-grid h3,
+html[data-theme="dark"] .project-card-caption h3,
+html[data-theme="dark"] .work-quote blockquote,
+html[data-theme="dark"] .contact-aside-card h3 {
+  color: #edf0ec;
+}
+html[data-theme="dark"] .home-hero-copy > p,
+html[data-theme="dark"] .inner-hero > p,
+html[data-theme="dark"] .contact-hero > div:first-child > p,
+html[data-theme="dark"] .intro-copy > p,
+html[data-theme="dark"] .about-story > p,
+html[data-theme="dark"] .services-section-intro > p,
+html[data-theme="dark"] .service-copy p,
+html[data-theme="dark"] .values-grid p,
+html[data-theme="dark"] .process-grid p,
+html[data-theme="dark"] .project-card-caption span,
+html[data-theme="dark"] .contact-aside-card p,
+html[data-theme="dark"] .contact-aside-detail p,
+html[data-theme="dark"] .contact-form-note,
+html[data-theme="dark"] .hero-footnote,
+html[data-theme="dark"] .inner-hero-number,
+html[data-theme="dark"] .scroll-cue,
+html[data-theme="dark"] .work-note {
+  color: #adb7af;
+}
+html[data-theme="dark"] .values-grid article,
+html[data-theme="dark"] .process-grid article,
+html[data-theme="dark"] .service-list-item,
+html[data-theme="dark"] .contact-aside-detail,
+html[data-theme="dark"] .contact-bottom-note,
+html[data-theme="dark"] .work-note,
+html[data-theme="dark"] .intro-section,
+html[data-theme="dark"] .appearance-theme-row {
+  border-color: #343b36;
+}
+html[data-theme="dark"] .home-hero-art,
+html[data-theme="dark"] .about-art,
+html[data-theme="dark"] .project-art,
+html[data-theme="dark"] .contact-stamp {
+  filter: brightness(.82) saturate(.9);
+}
 html[data-theme="dark"] .marketing-header,
 html[data-theme="dark"] .custom-sidebar,
 html[data-theme="dark"] .layout-menu,
@@ -961,4 +1042,99 @@ html[data-theme="dark"] .layout-menu-error {
   border-color: #70463d;
   background: #392923;
   color: #efb6a7;
+}
+html[data-theme="dark"] .auth-panel,
+html[data-theme="dark"] .auth-page,
+html[data-theme="dark"] .marketing-nav,
+html[data-theme="dark"] .mobile-nav-toggle,
+html[data-theme="dark"] .alert-confirm,
+html[data-theme="dark"] .appearance-editor,
+html[data-theme="dark"] .theme-modal,
+html[data-theme="dark"] .layout-menu,
+html[data-theme="dark"] .appearance-menu,
+html[data-theme="dark"] .preview-card {
+  background: #1d231f;
+}
+html[data-theme="dark"] .marketing-nav {
+  border-color: #343b36;
+  box-shadow: 0 12px 24px #0007;
+}
+html[data-theme="dark"] .marketing-nav-link,
+html[data-theme="dark"] .mobile-account-link,
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .auth-switch,
+html[data-theme="dark"] .auth-trust,
+html[data-theme="dark"] .auth-footer,
+html[data-theme="dark"] .section-eyebrow,
+html[data-theme="dark"] .contact-form > label,
+html[data-theme="dark"] .contact-aside-detail > span,
+html[data-theme="dark"] .values-note,
+html[data-theme="dark"] .work-section-heading > span,
+html[data-theme="dark"] .values-grid article > span,
+html[data-theme="dark"] .process-grid article > span,
+html[data-theme="dark"] .service-copy > span,
+html[data-theme="dark"] .contact-form-note {
+  color: #adb7af;
+}
+html[data-theme="dark"] .text-input,
+html[data-theme="dark"] .contact-form input,
+html[data-theme="dark"] .contact-form textarea,
+html[data-theme="dark"] .appearance-form input,
+html[data-theme="dark"] .appearance-form select,
+html[data-theme="dark"] .wheel-hex-control > span {
+  border-color: #39443d;
+  background: #202721;
+  color: #edf0ec;
+}
+html[data-theme="dark"] .text-input::placeholder,
+html[data-theme="dark"] .contact-form input::placeholder,
+html[data-theme="dark"] .contact-form textarea::placeholder,
+html[data-theme="dark"] .appearance-form input::placeholder {
+  color: #7f8981;
+}
+html[data-theme="dark"] .button-quiet,
+html[data-theme="dark"] .icon-button,
+html[data-theme="dark"] .appearance-menu-heading > button,
+html[data-theme="dark"] .appearance-close,
+html[data-theme="dark"] .appearance-theme-actions button,
+html[data-theme="dark"] .layout-setting,
+html[data-theme="dark"] .page-placement-row,
+html[data-theme="dark"] .page-placement-heading {
+  color: #dce2dc;
+}
+html[data-theme="dark"] .button-quiet {
+  background: #2a332d;
+}
+html[data-theme="dark"] .auth-trust,
+html[data-theme="dark"] .appearance-theme-row,
+html[data-theme="dark"] .layout-menu-heading,
+html[data-theme="dark"] .appearance-menu-heading,
+html[data-theme="dark"] .appearance-menu-foot,
+html[data-theme="dark"] .layout-menu-foot {
+  border-color: #343b36;
+}
+html[data-theme="dark"] .alert-toast {
+  border-color: #343b36;
+  background: #1d231f;
+  color: #edf0ec;
+}
+html[data-theme="dark"] .alert-toast-success {
+  border-color: #4d6853;
+  background: #1f3024;
+  color: #bdd8c3;
+}
+html[data-theme="dark"] .alert-toast-error {
+  border-color: #70463d;
+  background: #392923;
+  color: #efb6a7;
+}
+html[data-theme="dark"] .alert-toast-warning {
+  border-color: #685e40;
+  background: #342f22;
+  color: #dac59a;
+}
+html[data-theme="dark"] .alert-toast-info {
+  border-color: #49616a;
+  background: #203036;
+  color: #bdcfd5;
 }

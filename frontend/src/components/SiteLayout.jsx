@@ -154,6 +154,7 @@ function ThemeEditor({ theme, onClose, onSave, saving, error }) {
 function AppearanceMenu({ session }) {
   const navigate = useNavigate();
   const { alert, confirm } = useAlerts();
+  const { darkMode } = useThemeMode();
   const [open, setOpen] = useState(false);
   const [themes, setThemes] = useState([]);
   const [error, setError] = useState("");
@@ -179,10 +180,19 @@ function AppearanceMenu({ session }) {
     root.style.setProperty("--theme-primary", active?.primaryColor || "#758779");
     root.style.setProperty("--theme-secondary", active?.secondaryColor || "#344137");
     root.style.setProperty("--theme-accent", active?.accentColor || "#D4A373");
-    root.style.setProperty("--theme-background", active?.surfaceColor || "#FBFAF7");
-    root.style.setProperty("--theme-surface", active?.surfaceColor || "#F5F2EB");
-    root.style.setProperty("--theme-text", active?.textColor || "#252923");
-  }, [themes]);
+    root.style.setProperty(
+      "--theme-background",
+      darkMode ? "#171c19" : (active?.surfaceColor || "#FBFAF7"),
+    );
+    root.style.setProperty(
+      "--theme-surface",
+      darkMode ? "#202721" : (active?.surfaceColor || "#F5F2EB"),
+    );
+    root.style.setProperty(
+      "--theme-text",
+      darkMode ? "#EDF0EC" : (active?.textColor || "#252923"),
+    );
+  }, [themes, darkMode]);
 
   async function reload() {
     const data = await apiRequest("/themes", { token: session.token });
