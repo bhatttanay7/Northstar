@@ -372,7 +372,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .marketing-header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; width: min(100%, 1600px); height: 75px; margin: auto; padding: 0 clamp(20px, 6.1vw, 94px); }
 .marketing-header .brand { flex: 0 0 auto; gap: 9px; color: #2d342e; font-size: 21px; letter-spacing: -1.15px; }
 .marketing-header .brand-mark, .site-footer-marketing .brand-mark { width: 30px; height: 30px; border-radius: 50%; font-size: 12px; }
-.marketing-nav { display: flex; align-items: center; gap: clamp(17px, 2.4vw, 36px); margin-left: auto; padding: 0 32px; }
+.marketing-nav { display: flex; align-items: center; gap: clamp(17px, 2.4vw, 36px); margin-left: auto; padding: 0 32px; border: 0; background: transparent; box-shadow: none; }
 .marketing-nav-link { position: relative; display: inline-flex; align-items: center; min-height: 75px; color: #747770; font-size: 11px; transition: color .18s ease; }
 .marketing-nav-link:hover, .marketing-nav-link-active { color: #323b33; }
 .marketing-nav-link-active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--theme-primary); content: ""; }
@@ -1045,7 +1045,6 @@ html[data-theme="dark"] .layout-menu-error {
 }
 html[data-theme="dark"] .auth-panel,
 html[data-theme="dark"] .auth-page,
-html[data-theme="dark"] .marketing-nav,
 html[data-theme="dark"] .mobile-nav-toggle,
 html[data-theme="dark"] .alert-confirm,
 html[data-theme="dark"] .appearance-editor,
@@ -1056,8 +1055,14 @@ html[data-theme="dark"] .preview-card {
   background: #1d231f;
 }
 html[data-theme="dark"] .marketing-nav {
-  border-color: #343b36;
-  box-shadow: 0 12px 24px #0007;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-theme="dark"] .marketing-nav-link-active,
+html[data-theme="dark"] .marketing-nav-link:hover {
+  background: transparent;
+  color: var(--theme-primary);
 }
 html[data-theme="dark"] .marketing-nav-link,
 html[data-theme="dark"] .mobile-account-link,
