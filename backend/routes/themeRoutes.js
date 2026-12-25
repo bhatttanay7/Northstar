@@ -15,10 +15,10 @@ const editableFields = {
   surfaceColor: "surface_color",
   textColor: "text_color",
 };
-const themeColumns = `id AS _id, owner_id AS owner, name, description, category,
-  primary_color AS primaryColor, secondary_color AS secondaryColor, accent_color AS accentColor,
-  surface_color AS surfaceColor, text_color AS textColor,
-  is_active AS isActive, created_at AS createdAt, updated_at AS updatedAt`;
+const themeColumns = `id AS "_id", owner_id AS "owner", name, description, category,
+  primary_color AS "primaryColor", secondary_color AS "secondaryColor", accent_color AS "accentColor",
+  surface_color AS "surfaceColor", text_color AS "textColor",
+  is_active AS "isActive", created_at AS "createdAt", updated_at AS "updatedAt"`;
 
 function isValidId(id) {
   return /^\d+$/.test(id) && Number(id) > 0;
@@ -36,7 +36,19 @@ function validateTheme(body) {
 }
 
 function formatTheme(row) {
-  return { ...row, isActive: Boolean(row.isactive ?? row.isActive) };
+  return {
+    ...row,
+    _id: row._id ?? row.id,
+    owner: row.owner ?? row.owner_id,
+    primaryColor: row.primaryColor ?? row.primarycolor,
+    secondaryColor: row.secondaryColor ?? row.secondarycolor,
+    accentColor: row.accentColor ?? row.accentcolor,
+    surfaceColor: row.surfaceColor ?? row.surfacecolor,
+    textColor: row.textColor ?? row.textcolor,
+    isActive: Boolean(row.isActive ?? row.isactive),
+    createdAt: row.createdAt ?? row.createdat,
+    updatedAt: row.updatedAt ?? row.updatedat,
+  };
 }
 
 router.use(authenticate);
